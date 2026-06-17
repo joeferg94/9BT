@@ -1,1308 +1,297 @@
-c IDOCTYPE html› Chtml lang-’en“> ahead›
-‹zeta charset="UTF -8"›
-<meta name=’viewport” content-“width=device-width, initial-scale=1.e“>
-ct1t1e›9- Ball Trackers/t1t1e›
-<sty1e›
-margin: 0; padding: g;
-box-sizing: border-box;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>9-Ball Tracker</title>
 
+<style>
 body {
-font -fam11y:	’ Counter New' ,  rionospace;
-background: linear-gradient(13Sdeg, #1a3a1a 0%, #ed1f0d leg%);
-color: #fee6d2; min-height: l00vh; display: flex;
-justify-content: center; align-items: center; padding: 2 px;
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: linear-gradient(135deg,#1a3a1a,#0d1f0d);
+  color: #f5e6d2;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
 
-.container (
-max-width: l400px;
-width: ieeX;
+.container {
+  width: 100%;
+  max-width: 1200px;
+}
 
-/*	Setup  Screen */
-. setup- screen (
-background:	rgba(4e,  2e,  ze,	e. g);
-border:	3px so11d tf8b6914; border-radius: 15px; padding: 4epx;
-max -w1dth : 6e px;
-margin: 0 auto;
-box-shadou:	e 10px 40px rgba(e,  0, e,  e.7) ;
+/* ================= SETUP ================= */
+.setup-screen {
+  background: rgba(0,0,0,0.65);
+  border: 3px solid #8b6914;
+  border-radius: 15px;
+  padding: 40px;
+  max-width: 600px;
+  margin: auto;
+}
 
-.setup-screen h1 (
-font-size: 3em; text-allgn: center; margin-bottom: 30px; color: #ffd7ee;
-text-shadow: 2px 2px 4px rgba(0, e, 0, e.8); letter-spacing: 3px;
+.setup-screen h1 {
+  text-align: center;
+  color: #ffd700;
+  margin-bottom: 25px;
+  letter-spacing: 3px;
+}
 
 .setup-group {
+  margin-bottom: 15px;
+}
 
+.setup-group input,
+.setup-group select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 2px solid #8b6914;
+  background: #2a2a2a;
+  color: #fff;
+}
 
-
-
-
-
-
-
- 
- 
-
-
-
-
-
-. Setup -group 1abe1 ( d1sp1ay: block;
-font-s1ze: 1.2ea; colo : zfYd708j
-
-.setup-group input { width: i8e%; padding: 12px; Int-sZze: 1.1em;
-border: 2pX soliJ #8tm m; border-radius: Spx; background: #2a2a2a; COlor: mf8ead2;
-font-fanzly: ’Courier Xew•,  
-
-.setup-group input:focus (
-outline:  none;
-border-color: #ffd708;
-
-
-.breaker-selection ( display: flex; gap: 15px;
-margin -top: 10px;
-
+.breaker-selection {
+  display: flex;
+  gap: 10px;
+}
 
 .breaker-btn {
-padding: 1Spxj
-font-size: 1.1em; background: #2a2a2ai color: #f8e6d2;
-border: 2px solid #8b6914; border-radius:  Spx;  cursor: pointer;
-font-faeily: ’Courier New’, mDnosgace;
-transition: all e.3s:
+  flex: 1;
+  padding: 10px;
+  background: #2a2a2a;
+  border: 2px solid #8b6914;
+  color: #fff;
+  cursor: pointer;
+}
 
-. breaker-btn: hover { background: 43a3a3aj border-co1or: If-5d780,
- 
- 
+.breaker-btn.selected {
+  background: #ffd700;
+  color: #000;
+}
 
+/* ================= GAME ================= */
+.game-screen {
+  display: none;
+  width: 100%;
+}
 
+.scoreboard {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
 
+.player-score {
+  flex: 1;
+  text-align: center;
+  padding: 15px;
+  background: rgba(0,0,0,0.4);
+  border: 2px solid transparent;
+}
 
-
-.breaker-btn.selected { background: #ffd7e0; color: #I1ala; border-color: #ffd7ee; font-weight: bold;
-
-.start-btn (
-width: 1ee%; padding: l8px; font-size: 1.4em;
-background: #2d5016; color: #ffd700;
-border: 3px solid #8b6914; border- rad1us:  8px; cursor: pointer;
-font-family: 'Courier New', monoipace; font-weight: bold;
-margin-top: 30px; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px;
-
-.start-btn:hover { background:	#3d6e2e; border-color: #ffd7ee; transform: scale(1.e2);
-
-
-.start-btn:disabled { opacity: .5; cursor: not-allowed; transform: none;
-
-/* Game Screen */
-. game -screen (
-display: none;
-
-.game-header {
-background: rgba(40, 2e, 1e, e.9); border: 3px solid S8b6914;
-border-radius: 15px;
-padding: 3epx; margin-bottom: 30px;
-box-shadow:	Spx 20px rgba(0, e, e, e.7);
- 
-
-
-
-
-. scoreboard {
-display: flex,
-just1fy-coxtent: space-around; gap: 20px;
-narg1n-botton:  20px;
-
-, player-score { flex: 1,
-text-a11gn:	center;
-padd1ng: 2spx;
-background:	rgba(0, 0, 0, 0.4) ‹ border-rad1us: 1epx;
-border: 2px sol1d transparent, transition: all	0.3s;
-
-. player-score. actźve { border-co1or: #ffd7Be;
-background:  rgba(255,  215a	0. 1) j
-box-shado»:  6 0 2 px rgba(255,  215,  0,  B. 3);
+.player-score.active {
+  border-color: #ffd700;
+}
 
 .player-name {
-font-s1ze: 1.8en;  kolor: #f d708, margin-bottom: 1epx; font-wei ht: bold;
+  font-size: 1.4em;
+  font-weight: bold;
+}
 
-. p1ayer-points { font-size: 3en; color: #fff,
-font -we1ght: bold; marg1n: 10px 0;
+.player-points {
+  font-size: 2.5em;
+}
 
-. p1ayer-rema1n1ng { font -s1ze: 1.2en; color: €90EE9S; nargin-top:	spx;
-
-.miek-info {
-text-align: center; ont-size: 1. e color: #ffd7ee; paddi : l5px;
-back rou d: rĘba(Z, Z, , 5.3)
-torde -r6di s: Z
- 
- 
- 
-
-
-
-
-
-
-
-. game -area {
-d1splay: flex; gap: sepx;
-
-. zia1n-ga«ie (
-flex: 2;
-background :	rgba(40,	2e, If,	e. 9); border : 3px so11d #8b6914j
-border-radius: 15px;
-padd1ng: 4apx;
-box-shadow: 6 Spx 20px rgba(0, e, e, e.7);
-
-.current-shooter { text-align: center; font-size: 1.5em;
-margin-bottom: 3 px; padding: 15px;
-background: rgba(255, 215, 0, 0.1);
-border: 2px so11d #ffd708j border- radius : 8pxj
-color: #ffd7ee;
-
- 
-
-iees›;
- 
-.rack-display {
-background: radial-gradient(ellipse at center, #1a4d1a e¥, #gdzsed
-border: 4px solid #8b6914; border-radius: 15px; padding: 4 px;
-margin-bottom: 30px;
-box-shadow: inset 0	30px rgba(e, e, 0, 0.5);
-
-.rack-title {
-text-align: center; font-size: 1.4em; color : #ffd7eej margin- bottom : 25pxj
-text -transform : uppercasej letter- spac1ng : 2px;
-
+/* ================= BALL RACK ================= */
 .ball-rack {
-display: grid;
-grid-template-columns: repeat(S, lfr);
-gap:  1Spx;
- 
-IłtaX -wźdth :  6B0px;
-lnar'g1n :	£ł auto;
-
+  display: grid;
+  grid-template-columns: repeat(5,1fr);
+  gap: 10px;
+  max-width: 500px;
+  margin: auto;
+}
 
 .ball {
-aspect-rat:żo:	1;
-border-rad1us:	SOX; border: 3px so1id #00e; font-s1ze:	z. 8em;
-font-weight: bold;
-cursor: pożnter; display: flex; align-items: center;
-justify-content: center; transition: all 0.3s; box- shadow:
-inset -Spx -Spx 15px rgba(0, 0, 0, 0.4),
-inset Spx Spx 15px rgba(255, 255, 255, 0.3),
-e Spx 15px rgba (0,	0,	0,  g. 5);
-pos1t1on : re1at1vej
-
-
-.ball:hover:not(.made) { transform: scale(1.1); box-shadow:
-inset -Spx -Spx Aspx rgba(0, 0, , 0.4), inset Spx Spx l5px rgba(255, 255, 255, e.3),
-0 8px 2epx rgba(0, 0, 0, 0,7);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #333;
+  border: 2px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
 
 .ball.made {
-opac1ty: 0.3;
-cursor: not-allowed; filter: graysca1e(1); transform: scale(0.9);
-
-. balł . dead {
-op c1ty : 0. 4,
-cursor: not-allowed;
-filter: graysca1e(1) ’brightness(0.7); transform: scale(e.85);
-position: relative;
-
-
-/* U e ::beźore for the	since ::after is already used for ball numbers 5/
-.ball.dead: :before {
-conte z: '/' !important; posiżion: ab olute !important; width: auto !important;
- 
- 
-
-
-
-
-
-helght: auto important; top: S0¥ important; left: s S tlmportant;
-transf”orm:	trans1ate( - SIX,	-501) I Important j
-color: #f+eeee I 1mportant; font - s1ze: 3em I 1oportant; tont -height : bold ! :înportant;
-text -shadow: 6 6 8px rgba(0, e, e, e. g)	I Important;
-z -index:	2e ! 1mportant; background:	none ! Important; border: none ! important; border-radius: 0 !important;
-
-/’ Ball colors */
-.ball[data-number=’1’l ( background: radial-gradient(circle at 3e* 3eX, See, #cccc00); color: #000; position: relative; }
-.ball[data-number=’2’] { background: radial-gradient(circle at 3eX 3V, #0 66ff, #004499); color: #e00; position: relative; }
-.ball[data-number=”3’] ( background: radial-gradient(circle at 3eX 3e%, #ffeee0, #cce0e0); color: #00e; position: relative; }
-.ball[data-number=’4’] { background: radial-gradient(circle at 3eX 3eX, #66eess,	eesg); color: eee; position: relative; }
-.ball[data-number=’5’] { background: radial-gradient(circle at 3eX eX,
-#ff66ee, #ccS2 e); color: #eee; position: relative; }
-.ball[data-number=’6’] ( background: radial-gradient(circle at 3eX eX,
-06633, eei22); color: eee; position: relative; }
-.ball[data-number=’7’) { background: radial-gradlent(circle at 3eX 3e%, iseeee, 66eeee); color: #00e; position: relative; )
-.ball[data-number=”8’] { background: radial-gradient(circle at 3e% 3g#, ee0ge0, X333333); color: # ge; position: relative; }
-.ball[data-number=’9’] { background:
-linear-gradient(to bottom, #ffffff 0%,
-#ffffff 27.5%,
-srrr+ee 27. Sx, swc ee 7z. ss, #ffffff 72.9%,
-color: #ee ;
-border-co1or: #f-fd70 ; border-width: 4px; position: relative;
-
-.ba1l[data-number=’ “I::before { content: '';
-position: absolute; width: Se%;
- 
- 	 	 
-
-
-
-
-
-heIght:  Seb;
-border- rad1us :	S0b, background: white, border:  2px so11d #e00;
-left: s0X;
-transform: translate(-Se%, -5e%),
-z -1ndex:	B;
-
-
-. ba11[data -number•"9" ] : : after  {
-content:	9 ; posit1on : abso1ute; top: seB;
-left: 50%;
-transform: translate(-5e%, -5e%);
-z-1ndex: 1; color: #00e, font-size: 1en;
-font-weight: bold;
-text-decoration: underline; text-decoration-thicknes : Ipz;
-
-
-/* White circles for balls }-8 */
-.ball[data-n mber=”1“]::before,
-.ball[data-number-“2“]::be ore,
-.ball[data-number=”3"]::before,
-.ball[data-number=”4"]::be ore,
-.ball[data-number=”5“]::be ore,
-.ball[data-number=“6”]::before,
-.ball[data-number=”7”]::before,
-.ball[data-number=”8“]::before {
- 
-content: pos1t1on:
- 
-‹
-absolute;
- 
-xidth:  508;
-height:  se»;
-border- radius: SOB; background: wh1te; border: 2px sol1d s888; top: 5eb;
-1eft:  se%;
-transform: translate(- e&, -5eZ); z-index: 0,
-
-
-.ball[data-number-“ “]::after { rontent: '1', post ion: absolu e, o : e Ie t: 5e%; transform: transIate(-50a, - e%); z-index: 1; color:	; font-weight: bold; }
-.ball[data-zzmber=”2“]::af%er { content: '2'; position: absolute; top:	,
- 
-   
-
-
-
-
-
-
-
- 
-left: 5 %; transform: translate(-50%, bold; }
-.ball[data-number•’3’]::after left: 5eX; transform: translate(-50X, bold; }
- 
-- sex);  z- Index:
-{ content: '3';
--5e1);	z - Index:
- 
-1; color:
-position:
-1j	CO1OF’ •
- 
-#eee; font-weight:
-abso1ute;  top:  5 g;
-*eee; font-weight:
- 
-.ball[data-number=“4"]::after left: se%, transform: translate(-se%, bold; )
- 
-{ content: '4';
--5eg) ; z - index:
- 
-pos1t1on :
-1; COlOPI
- 
-absolute; top: 5eX;
-#000; font-weight:
- 
-.ball[data-number•”5”]::after left: 5e%; transform: translate(-50%, bold; )
- 
-{ content: '5';
--5eX); z-index:
- 
-posltion: 1; color:
- 
-abso1ute;  top :	SO%;
-se0e; font-we1ght :
- 
-.ball[data-number="6”]::after left: Se%; transform: translate(-5e%, bold; }
- 
-{ content: '6';
-- sex);  z -1ndex:
- 
-position:
-l; COLOPl
- 
-absolute; top: 5e%; #0ee; font-weight:
- 
-.ball[data-number=“7“]::after left: se%; transform: translate(-50X, bold; }
- 
-{ content: '7';
--50%); z-index:
- 
-position:
-1; COlOP:
- 
-absolute; top: 5e%; see0; font-weight:
- 
-.ball[data-number=“8”]::after left: 50%; transform: translate(-5eX, bold; }
-
-.COOtPOlS (
-display: flex; gap: 15px;
-justify-content: center;
-f1ex-wrap:  uirap;
- 
-{ content: '8';
-- sex) ; z -index:
- 
-position: 1; color:
- 
-absolute; top: seX; 1000; font-weight:
- 
-
-.btn {
-padding: 15px 30px; I-ont - s1ze: 1.2em; background: #2a2a2a; color: #*ee6d2;
-border: 2px solid #8b6914; border-radius: 8px; cursor: pointer;
-font-family: 'Courier New', monospace; transition: all 0.3s;
-text-transform: uppercase; letter-spacing: lpx;
-
-.btn:hover:not(:disabled) { background:	tt3a3a3a; border-color:  #ffd7ee;
-transform: trans1ateY( -2px) ;
-
-.btn.end-turn { background: #8be88e;
- 
- 
-
-
-
-
-
-co1or: #fff;
-font-weight: bold;
-
-.btn.end-turn:hover {
-background:  5a0ee60;
-
-. btn.undo (
-background:	#4a4a00;
-
-. btn. undo: hover: not( : di sabled) { background: 45a5a0B;
-
-.btn.dead (
-background: #6b0eee;
-
-.btn.dead:hover:not(:disabled) {
-background: #7beee0;
-
-.btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none;
-
-/* History Panel */
-. h1 s tory- panel  {
-flex: 1;
-background: rgba(40, 20, 1e, 0. 9) ; border: 3px so1id #8b6914;
-border -rad1us : 15px; padding: 25px;
-box-shadow:	0 Spx 2epx rgba(e, e, e, e. y);
-max- heIght : 7eepx;
-display: flex;
-f1ex-d1rect1on:  co1uon;
-
-.history-title (
-font-size: 1.5em;
-color: #ffd700; margin-bottom: 20px; text-align: center;
-text-transform: uppercase; letter-spacing: 2px;
- 
-border-bottom: 2px so11d #8b6914; padding-bottom: 1 px;
-
-. history- log { Alex: 1;
-overflow-y: auto;
-padding- r1ght:  1epx;
-
-.history-log: :-webkit-scro11bar { width: 8px;
-
-. h1story-1og: : -webk1t - scro11bar -track { background: rgbate, e, a, 0.3j; border-radius: 4px;
-
-. h1story-1og: : -webk1t -scrol1bar-thumb { background: #8b6914;
-border -radius : 4px;
-
-.history-item {
-background: rgba(e, 0, e, 8. 3); border-1ef-I: 4px so11d #8b6914; padding: 15px;
-margin-bottom: 15px; border-radius: Spx;
-
-.history-item.winner-p1 {
-border-let-t -color:  #4CAF50;
-
-. history-1te«i.w1nner-p2  (
-border-let-t-co1or: #2196F 3;
-
-. rack-number  (
-I-ont -size:	1.2ezi; color: Sffd7 0; font-weIght: bold, margin-bottom: 8px;
-
-.rack-winner (
-font-size: 1.1em;
-margin-bottom: Spx;
- 
-
-
-
-. rack -deta11s  (
-I-ont - size:	.95em; color: #aaa; margln-top: Spx;
-
-.player-balls (
-d1sp1ay:	f1ex;
-a11gn -1tens :  center;
-gap:  *P^•
-margin:  8px B;
-font -s1ze:  e. 9e«i;
-
-.player-label {
-font-weight: bold; min-width: 60px; color: #ffd7ee;
-
-.balls-made (
-display: flex;
-gap: 4px;
-flex-wrap: wrap;
-
-.history-ball { width: 24px; height: 24px;
-border-radius: S0%; border: 2px solid #0B0; font-size: .7Sem;
-font-weight: bold; display: flex;
-allgn-items: center; justify-content: center; box-shadow:
-inset -2px -2px Spx rgba(0, e, e, e.4), inset 2px 2px Spx rgba(255, 255, 255, e.3);
-
-
-.history-ball[data-num=’1“] { background: radial-gradient(circle	at	30%	3eX,
-#ffffe , #cccc80); co2or: #aee; position: relative; )			
-.history-ball[data-num=’2“] { background: radial-gradieñt(circle	at	3eX	3e%,
-#0e66ff, #0 4499); color: #e 0; position: re2ative; )			
-.history-bal1[data-num=“3“] { background: radial-gradient(circle	at	3 #	3e%,
-#ffeeeg, #cce e ); color: Se00; position: relative; )			
-.history-ball[data-num=’4”] { background: radial-gradient(circle	at	3e%	3e%,
- 
-
-
-
-
-
-
-
- 
-T668899,	4448066  ,	Ö	ÖĞ .	 
-. h1story-ball [data-num°"5"J  {  background:  radźa1-gradźent(c1rc1e
-€ff6600, rcS200}; color: #000; position: e	ze, }
- 
-at	36% 36%,
- 
-k story-ball d Iz num•“6“ { background: radial-gradient(r1 c e t
-#6ß6633, P004422); co1or: 4a00, pos1t1on: relative; )
-. hJstory-ball[data-num°"7"J  {  background:	rad1a1-grad1ent(c1rc1e	at
- 
-3Ø8 3ØB,
-30B 3eB,
- 
- 
-. history-ball[data-num="8"J  (  background:  radźal -grad1ent(c1rcle	at 38# 36A,
-#S00000, 5333333}; color: #000, o	: relative; }
-.history-balI[data-zzm “?”J { background:
-linear-gr dIezt(to bottom,
-
-#ffffff 27S. S, #ffff00 27.58, #rfccee 72.5ä, #ffffff 725. ä, #ffffff 10e%);
-color: #000;
-border-color: #ffd7e0; pos1tion: re1aSive;
-
-. hźstory-ball[data-num="9"} : : before {
-content:	;
-poïî 1tŹOn : ab5O1Ute;
-w1dth:  SØB;
-hežght:  SOË;
-border-radźus: seX; background:	wh1te; border:	1px so1źd #ese; top: S6B;
-1eft:  Seä;
-transform:	trans1ate(-s0B,	-seB);
-z- Index:  0,
-
-.history-b I  dS S-ßUM=“9“J:: fte
-content: ’g’;
-pos1t1on: absolute;
-top:  seä;
-left: Sg%;
-transform: trans1ate(-sØx,  
-z -Index:  1;
-color: aeee;
-íont-sźze: 8.?sem; font-weight: bold;
-text-decoration:	und€îrjjgź2; text-decoration-thżckness:	1px;
- 
-
-
-
-
-
-
-/* Whlte clrcles for history ba]]S 1-8 /
-.history-ba11[data-num=“1’J::before,
-.history-ba]1[d ta-num-”2“]::before,
-.history-ba1I[dat&-num "3“J::before,
-.history-ba1][data-num-“4"J::before,
-. hls tory- ball(data -num=”S" J: : before,
-.history-ba1l[data num-"6”J::before,
-.history-ba1l[data-num="7”J::before,
-.history-bal1[data-num=“8“J::before { content:	;
-pos ition :  abso2ute;
-xldth :  S8K;
-height: 50%;
-border-radius: 50%; background: >hżte; border: 2px solid #000;
-left: 50%;
-transform: translate(-5&Z, -S0%};
-z-zzdex: Z;
-
-.history-balI[data-num=”I”J::after { content: 'l'; position: absolute; top: 50%, left: S %; tra słorm: translate(-5Z ,  S0 }; z-z dex: l; color: S0e0;
-font-size: 0.7Sem; font- eIght: bold; }
-.hzstory-ba2l[data-num=“2“]::after { content: ’2’; posiżióz: a solute; top:
-50%; left: S0¥; transform: trazsIzte(-5Z%, -&S%); z-index: 1, color: #â00;
-font-size: 0.7Sem; font-weig t: bold; }
-.tistory-ball[tata-num=“3“J::after { co Ie t: '3', @o ilion: ans Ie hop:
-&SZ; 2eft: S0%; transform: translaIe(-50%, -5eZ}; z-iztex: I; color: &0S0;
-font-size: S.ISem	ont-weIght: bold }
-.history-bal1[data-num=“4”J::after { contrat: '4'; position: absolute, hop:
-SS% left: SON transform: tr state(-SBZ, -SäI}; -index: l rotor: #SeS
-font-size: 0.7Sem; font-weight: bold; }
-.hîstory-ba12Çdata-num=“5“J::after { content: ’5'; position: absolute; top:
-S8l; left: 50%; trans orm: trac late(-50%, -59%}; z-index:	o  : ee
-font-size: 0.7Sem; font-xeîght: bo2d; )
-.history-ball{data-num=”6“]::after{ content: '6'; position: absOIute; top:
-SSZ; left: 59%, transform: trazsIaIe(-5âZ, - ZZ}, -Index: , co o :
-Font-sźze: 6.75em; /ort-we1ght: bo1dj }
-. h1story-ba11[data-num="7"J : :after (  content:	' 7 ',	pos it1on :  abso1ute;	top:
-
- 
-font-s1ze:  0.75em;	font-we1ght:	bold;  }
-.h s Or - a 1 d a-num=”8“J::after i•e%; left: 50%; transform: translate(-S0%, font-size: 0.75em; font-weight: bold; )
-
-.h1story-ba11.dead-ba11 { opacżty:	.5;
- 
-
-{  contefłt:	'8 ';	position:  abso1ute;  top:
--58B);  z-1ridex:  1;	co1or:  4888;
- 
-
-position: relatlve;
-
-. h1story-ba11. dead- ball: : after
-content:	/ ' ;
-OS1t 1On: abso1ute; color:  4(£8888, font -size:	1.3em,
-text -shadow: 8 0 3px rgba(e, e, 0, e, 8),
-
-
-/’ Gate Over */
-.	e- e
-display: done;
-posltion: fixed;
-left: 0;
-right: 8;
-bottom: 0;
-background:	rgba(e,  e,  s,	0. 95);
-z -index:  10e0;
-just fly-content:	center,
-a1ign-Items:	center;
-
-. give -over- content
-background : rgb	40,	 26, 10,	0 95) j bolder :	sound #	d
-border- rad1us : lips, pad	g: 60p<;
-text -align:  center;
-max -w1dth : 600pxj
-box- shadow :	0  0  Sips rgba 2 5,  215,  0,	6.	) j
-
-
-.game-over-title { font-size: 3.5em; color: #ffd700,
--	+: 30px;
-test-shadoe: 3px 3p	gb	, , ,	) text-transform: uppercz e,
-lette -5 acìng: 3pxì
-
-
-.w1rner-name  {
-font -s1ze: 2. sem, color: Pfff; marg1n: 20px 0; font -we1ght: bold;
- 
- 	 
-
-
-
-
-
-
-.final-score (
-font-size: 1.8em; color: #90EE9e; margin: 2epx 0;
-
-. new-game-btn  (
-margin-top: 40px; padd1ng: 26px sepx; font - s1ze: 1.5eo; background:	s2asez6; co1or: #ffd7ee;
-border: 3px so11d #ffd700; border-rad1us : 1epx; cursor: pointer;
-font-family: 'Courier New', monospace; font-weight: bold;
-text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s;
-
-.new-game-btn:hover { background: 83d6020; trans form:	sca1e(1. e5);
-
-@media (max-width: 12e0px) {
-.game-area {
-flex-direction: column;
-
-. h1story-pane1  {
-max-he1ght:	400px;
-
-
-§bied1a (RIaX-W1dth:	768px)	{
-. scoreboard {
-I-1ex-d1rect1on:  co1umn;
-
-. ball -rack (
-gr1d -ter›p1ate-co1umns:  repeat(3,  1fr) j
-
-‹/style›
-‹/head›
-‹body›
-
-
-
-
-
-
-
- 
- 
-
-
-
-
-
-<div class=”container">
-‹ I - - Setup Screen - - ›
-‹d1v etas s-"setup- sc reen" Id="setupsc reen"›
-‹h1›9 -BALL TRACKER‹/h1›
-
-<div class=“setup-group”>
-<label for=“player1Input“>Player 1:</label>
-‹div Style=“display: flex; gap: 1epx; align-items: center; >
-<input type=”text“ id-“playerlName’ placeholder=“Enter name’ maxlength=’20’ style=’flex: I;”>
-<select id=”playerlSkill“ style=“width: 80px; padding: 12px; font-size: 1.1em; border: 2px solid #8b6914; border-radius: Spx; background:
-#2a2a2a; color: #fee6d2; font-family: 'Courier New', monospace;”>
-<option va1ue-“”>Skill</options
-<option value=“1”›1</options
-<option value=”2“>2</options
-<option value=“3”>3</options
-<option value=“4“>4</option>
-<option value=“5“>5</option›
-<option value=”6“>6</option>
-<option value=”7”>7</option>
-‹option value=”8“>8</options
-‹option va1ue="9"›9‹/option›
-</selects
+  opacity: 0.3;
+}
+
+.ball.dead {
+  opacity: 0.4;
+  filter: grayscale(1);
+}
+
+/* ================= CONTROLS ================= */
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  border: 2px solid #8b6914;
+  background: #2a2a2a;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.end-turn { background: #8b0000; }
+button.dead { background: #660000; }
+
+/* ================= HISTORY ================= */
+.history-panel {
+  margin-top: 15px;
+  padding: 10px;
+  border: 1px solid #8b6914;
+  max-height: 250px;
+  overflow-y: auto;
+  background: rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- ================= SETUP ================= -->
+<div class="setup-screen" id="setupScreen">
+  <h1>9-Ball Tracker</h1>
+
+  <div class="setup-group">
+    <input id="p1Name" placeholder="Player 1">
+  </div>
+
+  <div class="setup-group">
+    <input id="p2Name" placeholder="Player 2">
+  </div>
+
+  <div class="setup-group">
+    <div class="breaker-selection">
+      <button class="breaker-btn" data-b="1">Player 1</button>
+      <button class="breaker-btn" data-b="2">Player 2</button>
+    </div>
+  </div>
+
+  <button id="startBtn" disabled>Start Match</button>
 </div>
+
+<!-- ================= GAME ================= -->
+<div class="game-screen" id="gameScreen">
+
+  <div class="scoreboard">
+    <div class="player-score active" id="p1Box">
+      <div id="p1Display"></div>
+      <div id="p1Points">0</div>
+    </div>
+
+    <div class="player-score" id="p2Box">
+      <div id="p2Display"></div>
+      <div id="p2Points">0</div>
+    </div>
+  </div>
+
+  <div class="ball-rack" id="rack"></div>
+
+  <div class="controls">
+    <button id="endTurn">End Turn</button>
+    <button id="undoBtn">Undo</button>
+    <button id="deadBtn">Dead Ball</button>
+  </div>
+
+  <div class="history-panel" id="history"></div>
 </div>
-‹div class-“setup-group“›
-‹label for=“player2Input’›Player 2:‹/label›
-‹div style=“display: flex; gap: 10px; align-items: center;“>
-‹input type-'text’ id•”player2Name” placeholder=”Enter name” maxIength="28’ styIe=’fIex: 1;"›
-‹select id=“player2Sklll“ style=“width: 80px; padding: 12px; font-size: 1.lem; border: 2px solid #8b69l4; border-radius: Spx; background: #2a2a2a; color: #f0e6d2; font-family: 'Courier New', monospace;”>
-‹option value=”“>Skill‹/option›
-‹option value=“1“›1‹/option›
-‹option value=“2”›2‹/option›
-‹option value=“3“>3‹/options
-‹option value=’4“›4‹/options
-<option value=’S’>5‹/options
-‹option value=“6“›6‹/option›
-‹option value=“7“›7‹/option›
-‹option value=“8”›8‹/option›
-‹option value=”9’›9‹/option›
-‹/select›
-</div>
-</div>
-<div class-"setup-group“>
-
-
-
-
-
-
-
-
- 
- 
-
-
-
-
-
-‹1abe1Nho Breaks F1rst 7‹/label›
-‹dlv c1ass-"breaker - selection“›
-<button class=’breaker-btn’ id=’breaker1’>P1ayer 1</buttons
-‹button  c1ass-"breaker-btn"  1d="breaker2"›P1ayer	2‹/button›
-‹/d1v›
-‹/d1v›
-<button class=“start-btn“ id-“startBtn” disab1ed›Start Match</button›
-‹/d1v>
-
- 
-
-
-
-
-
-
-
-go‹/d1v›
-
-
-
-
-go‹/d1v›
- 
-‹ ! --	Game Screen - -›
-‹d1v c1ass="game- screen" 1d=”gamescreen"› cdiv c1ass-"game-header"›
-<div class=“scoreboard”›
-<div class=“player-score” id=’p1Score’>
-<dlv class=”player-name’ id-“p1Name”>Player 1‹/div>
-‹div class=“player-points’ id=”p1Points”›e‹/div›
-<div class=”player-remaining” id=“p1Remaining’›50 to
-‹/div›
-<div class=”player-score“ id=’p2Score’>
-<div class=“player-name” id=”p2Name”›Player 2‹/div>
-<d1v c2ass="player-points" 1d="p2Points">e</d1v>
-<div class=”player-remaining” id=“p2Remaining“›50 to
-</div›
-</div>
-<div class=“match-info“ id=“matchInfo“>Race to 5e Points‹/div>
-‹/div>
-<div class=“game-area’>
-<div class=”main-game“>
-<div class=’current-shooter“ id=”currentShooter“> Player 1 Breaking
-‹/div>
-‹d1v c1as s="rack-d1sp1ay"›
-‹div class=“rack-title“›Current Rack‹/div›
-‹div class=”ball-rack” id=”ballRack’›
-‹div class=“ball” data-number=“1“›1‹/div›
-‹div class=“ball’ data-number=”2”›2‹/div›
-‹dlv class=“ball“ data-number-”3”›3‹/div›
-‹div class-“ball’ data-number-“4“›4‹/div›
-‹div class-”ball“ data-number=“S“›5‹/div>
-‹div class=“ball” data-number-’6”>6‹/div>
-‹div class=”ball” data-number-“7“>7‹/div>
-‹div class=“ball“ data-number-“8“›8‹/div›
-‹div class-'ball” data-number-”9”›9‹/div›
-‹/div›
-‹div style=“text-align: right; margin-top: 15px; font-size:
- 
-
-
-
-
-
-
-
-
- 
-z. tee;  color:  #ffd7ee; ° Id-"rackInn1ngCounter"›
-Rack znn1ngs:
-‹/d1v>
-‹/d1v›
-<d1v class ”c n rols“›
-‹button class-’bin end-turn”
- 
-
-
-
-
-
-id=’endTurnBtn“2End Turn
- 
-(Hiss  /button›
-Ba11‹/button›
- 
-<bU ton c1ass=“btr| undo” id-“zzd Bt “ d sabled>UudO Lz5t
 
 </div>
-‹/div›
-‹dix class “history-panel“>
-‹div class=“hzstory-titIe”>RackH sIory</dIv>
-‹did id-”matchSta  ” s yle “lex%-align: center; padding:  0px B;
- 
-border-bottom: lpx solid Zb6914; margin-bottom: 15p	color:  9e E90
-1. 1em;"›
- 
-font-size:
- 
-Balls  per Turn:	--
-‹/div›
-cdiv class=”hIstory-log“ id=”historyLog’>
-‹p sty1e=”text-align: center, color: #888; margin-top:
-,’>No racks completed yet</p>
-</div>
-/div›
-</div>
-‹/di›
-- -	e Over Overlay  - - I
-d v c1ass  "gane -over" Id	”ga eove  ”
-&I Cha s=“g e-ov'e -co %e t”
-<div class•”game-over-title"  i ner!</div>
-<div class "wizser-name" id•“winnerName“ Player 1</disk
-<div c1ass "final-score" Id "finalsrore’ S  - 3  /div
-<button c1ass=”new-game-btn" id=”newGameBtn”>New Match‹/button>
-</div>
-‹/div>
-</di >
-‹script›
-// 6ame State
-let gamestate = {
-playerl: { name: ' ' , polnts: 8, target: s0, skill: s }, player2: ( name: ' ', points: 8, target: 35, skill: 3 }, currentshooter: 1,
-rackNumber:  1,
-Inning: 8,  /1 Completed innings  (starts at 8)
- 
-1nn1ngF1rstShooter:  null,	//	Track xho
-rackInningStart:	8,	// Track completed
- 
-shot  first  in current	inn1ng
-1nnings xhen rack started
- 
-rackBreaker:	1,	// Track who broke this rack
- 
- 
 
-
-
-
-
-
-
- 
-
-
-
-
-this rack
- 
-ballslnPlay: [1, 2, 3, 4, 5, 6, 7, 8, 9J, currentRackBalls: ],
-deadBalls: (), // Balls marked dead (scratch) in current rack totalDeadBalls: 0, // Cumulative dead balls across all racks ballsByPlayer: { 1: II, #: l ), // Track which player made which balls
-h1s tory: [ ),
-ba11H1s tory:  [ )	// Track only ball pockets  for  undo
- 
-
-// Setup Screen Logic
-const playerlInput = document.getElementById('playerlName'); const player2Input = document.getElementById('player2Name');
-const playerlSkillInput = document.getElementById('playerlskill'); const player2SkillInput = document.getElementById('player2Skill'); const breakerlBtn = document.getElementById('breaker1');
-const breaker2Btn = document.getElementById('breaker2'); const startBtn = document.getElementById('startBtn'); let selectedBreaker = null;
-// Skill level to points mapping const skillToPoints = (
-1:	14,
-2:	19,
-3 :	25,
-4:	31,
-5 :	38,
-6 :	46,
-7:	55,
-8 :	65,
-9 :	75
-
-function validatesetup() {
-const p1Valid = playerlInput.value.trim() !-- '; const p2Valid = player2Input.value.trim() l-= ''; const plSkillValid = player1SkillInput.value l-= '; const p2SkillValid = player2SkillInput.value |== ''; const breakerValid = selectedBreaker l== null;
-
-startBtn.disabled = l(p1Valid && p2Valid && plSkillValid && p2SkillValid
-&8  breakerVa11d) ;
-
-playerllnput.addEventListener('input', validatesetup); player2Input.addEventListener('input', validatesetup); playerlSki2llnput.addEvent£istener('change', valídatesetup); #layer2SkillInput.addEventListener('change', validatesetup);
-breakerlBtn.addEventListener('click', () => {
- 
- 
-
-
-
-
-
-breaker1Btn. c1assL1st. add( ' se1ected’ ); breaker2Btn. c1assL1st. renove( selected' ); se1ectedBreaker • 1,
-val1dateSetup(};
-
-breaker2Btn.addEventListener('click', ()=> { breaker2Btn.cIassList.add{'selected'); breakeriBtn.c1assList.remove('selected'); selectedBreaker = 2;
-validateSe up();
-
-
-startBtn. addEventL1stener(  c11ck',	startGame);
-function startGame(){
-gamestate.players.name	 playerllnput.value.trim(); g meState.player2.name	player Izpzt.value.trim(); const plskill = parseInt(player1SkillInput.value); const p2Ski21 = parseInt(p1ayer2SkiI1Input. value); gamestate. p1ayer1. skill = p1Skill;
-gamestate. p1ayer2. skill = p2Ski1l;
-gamestate. p1ayer1. target	 ski11ToPoicts[p1Ski11] ; gamestate. player2. target	 sk111ToPoints[p2Sk111]; gamestate. currentshooter = se1ectedBreaker; gameState.rackBreaker = selectedBreaker; // First breaker gamestate.player1.points	0;
-gañestate.player2.points	0; gameState.rackNumber = i;
-ga e	e.Mining = 0;
-gamesta e. ningFirstShooter null; ga eSIa e.rackInn1n¿StarI
-gamestate. tota1DeadBa11s = 0; gamestate. histoPy = [] ; gane5tate. ba11H1 story - [] ;
-document.getE1ementById( ' p1Name' ) .textCoctent  gamestate. p1ayer1. name; document.getE1ementById( ' p2Nane' ) .textContent  gamestate. player2. naoe; updateNatchlnfo();
-document. getE1ementByld( ' setupscreen ' ) . style. display = ' none' ; document. getE1enentByld( ' gamescreen ' ) . style.d1sp1ay  =  ' b1ock',
-resetRack( ); updateD1sp1ay( );
-
-function resetRack() {
-gamestate. ba11sInPlay = [1,	2,	3,	4,	5,	6,	7,	8,	9]; gamestate; currentRackBa11s =  [] ;
-
-
-
-
-
-
-
- 
- 
-
-
-
-
-
-
-
- 
-
-
-track1ng
- 
-gameState.deadBalls - [J; // Clear dead balls on new rack gameState.ballHistory - []; // Clear ball undo hlstory on new rack gameState.ballsByP1ayer - ( i: [J, 2: [J }; // Reset player ball
-// inningFirstShooter stays as-is (lnnings can span racks) const balls = document.querySelectorAll('.ball');
-ba11s . forEach(ball =› (
-ball. c1ass L1st . remove( ' made' } ; ball. c1as sL1st . remove( ' dead ' ) ;
- 
-updateUndoButton();
- 
-
-function updateDisplay() (
-//	Update scores
-document.getElementById('p1Points').textContent
-gamestate.playerl.points;
-document.getE1ementById('p2Points').textContent
-gamestate.player2.points;
-const plRemaining = Math.max(e, gamestate.player1.target - gamestate.players.points);
-const p2Remaining = Math.max(0, gamestate.player2.target - gamestate.player2.points);
-
- 
-
-gO”  j
-
-go’;
- 
-document.getElementById('p1Remaining').textContent = ${p1Remaining} to document.getElementById('p2Remaining').textContent = ’${p2Remaining} to
- 
-// Highlight active player document.getElementById('p1Score').classList.toggle('active',
-gameState.currentShooter === 1);
-document.getElementById('p2Score').classList.toggle('active', gameState.currentShooter === 2);
-
-// Update shooter display
-const shooterName = gameState.currentShooter === I 7 gamestate.player1.name : gamestate.player2.name;
-// Only show ’Breaklng“ if no balls have been made AND no balls are dead
-AND no one has shot yet
-const 1sBreaking = gamestate.currentRackBalls.length === 0 a& gamestate.deadBalls.length -=- 0 && gameState.inningFirstShooter === null;
-document.getElementById('currentShooter').textContent =
-isBreaking ? ’${shooterName} Breaking’ : ’$(shooterName} Shootlng’;
-
-// Update rack inning counter (starts at e)
-const racklnnings = gameState.inning - gameState.rackInningStart;
- 
- 
-
-
-
-
-
-document.getElementById('rackInningCounter').textContent = Rack Innings: ${raCkInnings}’;
-
-// Update match info with inning updateMatChInfo();
-
-function  updateHatchInf-o( )  (
-document.getElementById('matchInfo').textContent
-’Inning ${gameState.inning} | ${gameState.player1.name}
-(SL${gameState.player1.skill}) to ${gameState.player1.target)
-${gameState.player2.name} (SL${gameState.player2.skill}) to 5(gameState.player2.target}’;
-
-// Ball Click Handler (single.and double click)
-let lastClickedBall = null; let lastClickTime = 0;
-const DOUBLE CLICK DELAY - 1e0e; // milliseconds
-document.getElementById('ballRack').addEventListener('click', (e) => {
-if (e.target.classList.contains('ball') &&
-!e.target.classList.contains('dead')) {
-const ballNumber - parselnt(e.target.dataset.number); const currentTime = Date.now();
-// Check if this is a double-click on the same ball
-if (lastClickedBall === ballNumber && (currentTlme - lastClickTime)
-‹ DOUBLE_CLICñ DELAYS {
-// Double click - mark as dead (only if ball was just made)
-if (e.target.classList.contains('made')) { markBallDead(ba1lNumber); 1asIC11ckedBa11 = null;
-I astCl1ckT1ae = 0;
-} else if (ie.target.classList.contains('made')) (
-// Single click on unmade ball - sink it normally sinkBall(ballNumber);
-lastClickedBall - ballNumber; lastClickTime - currentTime;
-
-
-function sinkBa1l(ballNumber) {
-if (lgamestate.ballsInPlay.includes(ballNumber)) return;
-// Save state for undo (only ball pockets) gamestate.ballHistory.push({
-ba1lNumber: ba1lNuziber,
-
-
-
-
-
-
-
-
- 
- 	   
-
-
-
-
-
-shooter: gameState.currentShooter, plPointsBefore: gamestate.player1.points, p2PointsBefore: gamestate.player2.points
- 
-
-//	TPaCk uh1ch player eade this ball
-gamestate.ballsByPlayer[gameState.currentShooter].push(ballNumber);
-// Remove from play
-gameState.ballsInPlay gamestate.ballsInPlay.filter(b => b  
-ballNumber);
-gamestate.currentRackBalls.push(ballNumber);
-f/ Visual update const ballElement =
-document.querySelector( .ball[data-number=“${ba1lNumber}“]’); ballElement.classList.add('made');
-// Award points
-const points = ballNumber === 9 ? 2 : 1; if (gameState.currentShooter=== 1) {
-gamestate.player1.points += points;
-} else {
-gamestate.player2.points += points;
-
-// Check if 9-ball was sunk if (ballNumber =-= 9) {
-endRack()
-
-updateDisplay(); updateUndoButton();
-// Check for winner checkWinner();
-
-function markBallDead(ballNumber) {
-.	// This is called on double-click, after the ball was already sunk by
-I	first click
-if (gamestate.ballHistory.length === 0) return;
-const lastBall = gamestate.ballHistory[gameState.ballHistory.length - if (1astBall.ballNumber l-- ballNumber) return; // Safety check
-// Remove from history gamestate.ballHistory.pop();
-
-
-
-
-
-
-
-
-
- 
- 
- 
-
-
-
-
-
-
-// Nark ball as dead
-gases tate . deadBa Us . push(ba11Nur›ber) ;
-
-const ballElement • document.querySelector(’.ball[data-number-”S{bal1Number}’]’);
-ballElement.classList.remove('made');
-ballElement.classList.add('dead');
-
-// Remove the ball from current rack balls since it's dead gameState.currentRackBalls - gamestate.currentRackBalls.filter(b -> b
-l== ballNumber);
-
-// Restore points to state before this ball was made (no points awarded for dead ball)
-gamestate.playerl.points	lastBall.plPointsBefore; gamestate.player2.points	lastBall.p2PointsBefore;
-// Track inning completion (same logic as End Turn) if (gameState.inningFirstShooter === null) {
-// First player just ended their turn gameState.inningFirStShooter = gameState.currentShooter;
-} else if (gameState.currentShooter !== gameState.inningFirstShooter) {
-// Second player just ended their turn - inning is complete gameState.inning++;
-gameState.inningFirstShooter = null;
-
-// Switch shooter
-gameState.currentShooter - gameState.currentShooter === 1 7 2 : I;
-updateoisplay(); updateUndoButton();
-
-function endRack() (
-// Add current rack's dead balls to cumulative total gameState.totalDeadBalls += gamestate.deadBaIls.length;
-// Calculate innings for this rack (starts at 0)
-const racklnnings = gameState.1nning - gameState.rackInningStart;
-
-// Record rack history
-const winner = gameState.currentShooter;
-const winnerName = wlnner === 1 ? gamestate.p1ayer1.name gamestate.player2.name;
-const breakerName = gameState.rackBreaker === 1 ? gamestate.player1.name
-: gamestate.player2.name;
-const ballsMade = gamestate.currentRackBalls.length; const deadCount = gamestate.deadBalls.length;
-const rackPoints = gamestate.currentRackBalls.reduce((sum, ball) => sum
- 
- 
-
-
-
-
-
-+ (ball =-- 9 t 2 : 1), e);
-const historyEntry - {
-rackNumber: gameState.rackNumber, inning: gameState.inning, racklnnings: racklnnings,
-winner: winner, winnerName: winnerName,
-breaker: gameState.rackBreaker, breakerName: breakerName, ballsMade: ballsMade, deadBalls: deadCount, rackPoints: rackPoints,
-plscore: gamestate.player1.points, p2Score: gamestate.player2.points, totalDeadBalls: gameState.totalDeadBalls, plBalls: [...gameState.ballsByP1ayer[1]], p2Balls: [...gameState.ballsByPlayer[2]], deadBallsList: [...gameState.deadBalls]
-
-gamestate.history.unshift(historyEntry); updateHistory();
-
-// Winner continues, new rack gameState.rackNumber++;
-gameState.rackInningStart = gameState.inning; // New rack starts at current inning
-gameState.rackBreaker = gameState.currentShooter; // Winner breaks next
-rack
-resetRack() ;
-// currentshooter stays the same (winner continues) updateDisplay();
-
-function updateHistory() {
-const historyLog = document.getElementById('historyLog');
-if (gamestate.history.length •== e) (
-historyLog.innerHTML = '‹p style=“text-align: center; color: #888; margin-top: 50px;“›No racks completed yet‹/p›';
-document.getElementById('matchStats').textContent = 'Balls per Turn:
- 
-- -	.
- 
-
-return;
- 
-
-// Calculate total balls made (excluding dead balls) const totalBallsMade = gamestate.player1.points +
-gamestate.player2.points	gameState.totalDeadBalls;
-
-
-
-
-
-
-
-
-
- 
-// Calculate balls per turn let ballsPerTurn - --'; if (gameState.inning > 0) {
-const totalTurns = gameState.inning * 2;
-ballsPerTurn = (totalBallsMade / totalTurns).toFixed(2);
-
-document.getElementById(’matchStats').textContent = ’Balls per Turn: 4{ballSPerTurn} ;
-
-historyLog.innerHTML = gamestate.history.map(entry => {
-const winnerClass = entry.winner === 1 ? 'w1nner-p1' : 'winner-p2'; const deadlnfo = entry.deadBalls > 0 7	($(entry.deadBalls} dead)'
-
-// Create visual ball indicators for each player const plBallsHTML = entry.p1Bal1s.map(num =› {
-const isDead = entry.deadBallsList.includes(num);
-return <div class=”history-ball${isDead 7 ' dead-ball' : ''}“ data-num=“${num}“>${num}</div> ;
-}).join(");
-const p2BallsHTML = entry.p2Balls.map(num => {
-const isDead = entry.deadBallsList.includes(num);
-return <div class=“history-ball0(isDead ? ' dead-ball' : ''}“ data-num=“${num}“>$(num}</dlv> ;
-}) . join( ' ' );
-return
-‹d1v c1ass="h1story-1tem g(w1nnerC1ass}"›
-<div class=”rack-number”>Rack ##(entry.rackNumber} - Innings
-${entry.rackInnings}/${entry.inning}</div>
-‹div class=”rack-winner“>Break: ${entry.breakerName) | % 4{entry.w1nnerName}</div>
-${entry.p1Balls.length › 0 ?
-‹div class-“player-balls“›
-‹span
-class-“player-label“›${gameState.player1.name}:‹/span›
-‹div class-“balls-made”›${p1BallsHTML}‹/div›
-‹/div›
-$(entry. p2Ba11 s . length  ›	?
-<d1v class=“player-ba1ls“>
-‹span
-c1ass="p1ayer-1abe1"›g(gameState. p1ayer2. name): ‹/span›
-<div class-“balls-made“>${p2BallsHTML}‹/div>
-‹/d1v›
-‹d1v c1ass="rack-deta11s"›g{entry. bat1sHade}
-ba1ls4{deadInfo} • ${entry.rackPoints} points</d1v>
- 
- 	 
- 	 
-
-
-
-
-
-‹dlv c1as s="rack-deta11s-›Score: ${entry. p1Score) -
-$(entry. p2Scone}  | Dead:  $(entry. tota1Dead8a11s)</’d1v›
-) ) . join( ’ ’ ) ;
-
-// End Turn Handler document.getElementById('endTurnBtn’).addEventListener('click’, () => (
-// Track inning completion
-if (gameState.inningFirstShooter =-= null) {
-// First player just ended their turn gameState.inningFirstShooter = gamestate.currentShooter;
-} else if (gameState.currentShooter !== gameState.inningfirstShooter) {
-// Second player just ended their turn	inning is complete gameState.inning++;
-gameState.inningfirstShooter	null;
-
-// Switch shooter
-gameState.currentShooter = gameState.currentShooter === 1 7 2 : 1; updateDisplay();
-
-// Undo Last Ball Handler document.getElementById('undoBtn').addEventListener('click', () => (
-if (gamestate.ballHistory.length === 0) return;
-const lastBall = gamestate.ballHistory.pop();
-f/ Remove from player's ball list gamestate.ballsByPlayer[lastBal1.shooter]
-gamestate.ballsByPlayer[lastBa1l.shooter].filter(b => b !-= lastBall.ballNumber);
-// Restore ball to rack gamestate.ballsInPlay.push(lastBall.ballNumber); gamestate.ballsInP1ay.sort((a, b) =› a - b); gameState.currentRackBalls = gamestate.currentRackBalls.filter(b => b
-  lastBall.ballNumber);
-const ballElement =
-document.querySeleCtor( .ball[data-number=’${lastBall.ballNumber}’]’); ballElement.classList.remove('made');
-// Restore points to state before this ball was made gamestate.pIayer1.points	lastBa2l.p1PointsBefore; gamestate.player2.points	lastBall.p2PointsBefore;
-
-updateDisplay(); updateUndoButton();
- 
- 	 
-
-
-
-
-
-
-
-
-function updateUndoButton() {
-const hasHistory = gamestate.ballHistory.length > e; document.getElementById('undoBtn').disabled = )hasHistory;
-
-function checkWinner() { let winner = null;
-if (gamestate.player1.points ›- gamestate.player1.target) (
-winner = l;
-} else if (gamestate.player2.points >= gamestate.player2.target) {
-winner = 2;
-
-if (winner) {
-showGame0ver(winner) ;
-
-
-function showGameOver(winner) {
-const winnerName = winner	1 7 gamestate.player1.name gamestate.player2.name;
-const finalscore = ${gameState.player1.points} -
-$(gameState.player2.points}’;
-
- 
-document.getElementById('winnerName').textContent document.getElementById('finalScore').textContent document.getElementById('gameOver').style.display
- 
-winnerName; finalscore; ' f1ex ' ;
- 
-
-document.getElementById('newGameBtn').addEventListener('click', () => { document.getElementById('gameOver').style.display 'none'; document.getElementById('gameScreen').style.display = 'none'; document.getElementById('setupScreen').style.display = 'block';
-// Reset form but keep names player1SkillInput.value = ''; p1ayer2SkillInput.value = ''; breaker1Btn. classL1st. remove( ' selected ’ ); breaker2Btn . classL1st . remove( ' selected ' ) ; se1ectedBreaker = null;
-va11dateSetup( );
-‹/scr1pt›
-‹/body›
-‹/htm1>
-
-
-
-
-
-
-
-
-
-
-
+<script>
+
+/* ================= STATE ================= */
+let gameState = {
+  p1: { name:"", points:0 },
+  p2: { name:"", points:0 },
+  current: 1,
+  balls: [1,2,3,4,5,6,7,8,9],
+  history: []
+};
+
+let selectedBreaker = null;
+
+/* ================= INIT ================= */
+function initRack() {
+  const rack = document.getElementById("rack");
+  rack.innerHTML = "";
+
+  gameState.balls.forEach(n => {
+    const el = document.createElement("div");
+    el.className = "ball";
+    el.dataset.num = n;
+    el.textContent = n;
+
+    el.onclick = () => {
+      el.classList.add("made");
+      gameState.history.push(n);
+      update();
+    };
+
+    rack.appendChild(el);
+  });
+}
+
+/* ================= UPDATE ================= */
+function update() {
+  document.getElementById("p1Points").textContent = gameState.p1.points;
+  document.getElementById("p2Points").textContent = gameState.p2.points;
+
+  document.getElementById("history").innerHTML =
+    gameState.history.map(b => `<div>Ball ${b}</div>`).join("");
+}
+
+/* ================= BREAK SELECT ================= */
+document.querySelectorAll(".breaker-btn").forEach(btn=>{
+  btn.onclick = () => {
+    document.querySelectorAll(".breaker-btn")
+      .forEach(b => b.classList.remove("selected"));
+
+    btn.classList.add("selected");
+    selectedBreaker = btn.dataset.b;
+    document.getElementById("startBtn").disabled = false;
+  };
+});
+
+/* ================= START GAME ================= */
+document.getElementById("startBtn").onclick = () => {
+
+  gameState.p1.name = document.getElementById("p1Name").value || "Player 1";
+  gameState.p2.name = document.getElementById("p2Name").value || "Player 2";
+
+  document.getElementById("setupScreen").style.display = "none";
+  document.getElementById("gameScreen").style.display = "block";
+
+  document.getElementById("p1Display").textContent = gameState.p1.name;
+  document.getElementById("p2Display").textContent = gameState.p2.name;
+
+  initRack();
+  update();
+};
+
+</script>
+
+</body>
+</html>
